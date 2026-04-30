@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Hotel Swaraj — Jaipur | Heritage Luxury</title>
+<meta name="description" content="Hotel Swaraj, Jaipur — A celebration of Rajasthani heritage and contemporary luxury in the heart of the Pink City.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9A84C;--gold-light:#E8C96B;--cream:#F9F4EC;--dark:#1A1208;--dark2:#2B1E0A;--terracotta:#B5582C;--text:#3D2B1A;--text-light:#7A6048;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--text);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden;}
+ul{list-style:none;}
+a{color:inherit;}
+img{display:block;max-width:100%;}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem clamp(1.5rem,4vw,4rem);background:rgba(26,18,8,0.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,168,76,0.25);}
+.nav-logo{font-family:'Cinzel',serif;font-size:1.4rem;color:var(--gold);letter-spacing:.12em;text-decoration:none;cursor:pointer;}
+.nav-logo span{color:var(--cream);}
+.nav-links{display:flex;gap:clamp(1rem,2vw,2.5rem);align-items:center;}
+.nav-links a{font-size:.78rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--cream);text-decoration:none;opacity:.8;transition:.2s;cursor:pointer;}
+.nav-links a:hover,.nav-links a.active{opacity:1;color:var(--gold);}
+.nav-btn{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dark)!important;background:var(--gold);padding:.65rem 1.4rem;text-decoration:none;transition:.2s;opacity:1!important;}
+.nav-btn:hover{background:var(--gold-light);color:var(--dark)!important;}
+.burger{display:none;background:none;border:none;color:var(--cream);font-size:1.5rem;cursor:pointer;}
+
+/* PAGES */
+.page{display:none;padding-top:64px;}
+.page.active{display:block;animation:fade .4s ease;}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* BUTTONS */
+.btn-primary,.btn-ghost,.btn-dark{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;padding:1rem 2.5rem;cursor:pointer;transition:.2s;text-decoration:none;display:inline-block;border:none;font-family:inherit;}
+.btn-primary{color:var(--dark);background:var(--gold);}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);}
+.btn-ghost{color:var(--cream);border:1px solid rgba(249,244,236,.4);background:transparent;}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+.btn-dark{color:var(--cream);background:var(--dark);}
+.btn-dark:hover{background:var(--dark2);}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(26,18,8,.35) 0%,rgba(26,18,8,.15) 40%,rgba(26,18,8,.8) 100%),url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1800&q=80') center/cover;animation:zoom 16s ease-in-out infinite alternate;}
+@keyframes zoom{from{transform:scale(1.04)}to{transform:scale(1)}}
+.hero-content{position:relative;padding:0 clamp(1.5rem,6vw,8rem) clamp(3rem,7vw,7rem);animation:fadeUp 1.2s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero-tag{display:inline-block;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,7vw,6.5rem);font-weight:300;color:var(--cream);line-height:1.05;margin-bottom:1.5rem;}
+.hero h1 em{font-style:italic;color:var(--gold-light);}
+.hero p{font-size:1rem;color:rgba(249,244,236,.75);max-width:500px;line-height:1.7;margin-bottom:2rem;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;}
+
+/* PAGE HERO */
+.page-hero{position:relative;min-height:55vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:6rem 1.5rem 4rem;color:var(--cream);overflow:hidden;background-size:cover;background-position:center;}
+.page-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(26,18,8,.7),rgba(26,18,8,.85));}
+.page-hero>div{position:relative;z-index:1;}
+.page-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:300;line-height:1.1;}
+.page-hero h1 em{font-style:italic;color:var(--gold-light);}
+.page-hero p{max-width:600px;margin:1.2rem auto 0;opacity:.8;}
+
+/* SECTION */
+.section{padding:clamp(3rem,7vw,7rem) clamp(1.5rem,4vw,5rem);}
+.section-tag{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:flex;align-items:center;gap:.8rem;}
+.section-tag.center{justify-content:center;}
+.section-tag::before{content:'';display:inline-block;width:30px;height:1px;background:var(--gold);}
+.section-tag.center::before{display:none;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:300;line-height:1.2;margin-bottom:1.5rem;}
+.section-title em{font-style:italic;color:var(--terracotta);}
+.center{text-align:center;}
+.max-700{max-width:700px;margin:0 auto;}
+
+/* STATS */
+.stats{background:var(--dark2);display:flex;flex-wrap:wrap;justify-content:center;}
+.stat{flex:1 1 160px;text-align:center;padding:2rem 1rem;border-right:1px solid rgba(201,168,76,.12);color:var(--cream);}
+.stat:last-child{border-right:none;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--gold);line-height:1;margin-bottom:.3rem;}
+.stat-label{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;opacity:.5;}
+
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;min-height:70vh;}
+@media(max-width:900px){.two-col{grid-template-columns:1fr;}}
+.two-col-img{background:var(--dark);overflow:hidden;min-height:320px;}
+.two-col-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s;}
+.two-col-img:hover img{transform:scale(1.04);}
+.two-col-text{padding:clamp(2.5rem,6vw,6rem) clamp(1.5rem,5vw,5rem);display:flex;flex-direction:column;justify-content:center;}
+.two-col-text.dark{background:var(--dark2);color:var(--cream);}
+.two-col-text.dark .section-title{color:var(--cream);}
+.two-col-text p{color:var(--text-light);line-height:1.85;font-size:.95rem;margin-bottom:1rem;}
+.two-col-text.dark p{color:rgba(249,244,236,.65);}
+
+/* ROOMS PREVIEW */
+.grid-rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px;background:rgba(201,168,76,.1);}
+.room-card{position:relative;aspect-ratio:3/4;overflow:hidden;cursor:pointer;background:var(--dark);text-decoration:none;}
+.room-card img{width:100%;height:100%;object-fit:cover;transition:transform .7s;}
+.room-card:hover img{transform:scale(1.07);}
+.room-overlay{position:absolute;inset:0;padding:2rem;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(to top,rgba(26,18,8,.92) 0%,transparent 55%);color:var(--cream);}
+.room-type{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;}
+.room-name{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;margin-bottom:.5rem;}
+.room-price{font-size:.8rem;opacity:.7;}
+.room-price strong{color:var(--gold-light);font-size:1.05rem;font-weight:400;}
+
+/* ROOMS DETAIL */
+.room-row{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-bottom:4rem;}
+.room-row .img-wrap{cursor:zoom-in;overflow:hidden;aspect-ratio:4/3;background:var(--dark);}
+.room-row .img-wrap img{width:100%;height:100%;object-fit:cover;}
+.room-row.reverse .img-wrap{order:1;}
+.room-features{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem;}
+.room-features li{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text);border:1px solid rgba(201,168,76,.4);padding:.4rem .8rem;}
+.room-row .price-line{margin-bottom:1.2rem;font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--terracotta);}
+@media(max-width:768px){.room-row{grid-template-columns:1fr;gap:1.5rem;}.room-row.reverse .img-wrap{order:0;}}
+
+/* AMENITIES */
+.amenities-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px;}
+.amenity{padding:2.5rem 1.5rem;text-align:center;border:1px solid rgba(201,168,76,.15);transition:.3s;background:var(--cream);}
+.amenity:hover{background:var(--dark2);transform:translateY(-6px);}
+.amenity:hover .amenity-name,.amenity:hover .amenity-desc{color:var(--cream);}
+.amenity-icon{font-size:2rem;margin-bottom:1rem;display:block;}
+.amenity-name{font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.15em;color:var(--text);margin-bottom:.5rem;transition:.3s;}
+.amenity-desc{font-size:.82rem;color:var(--text-light);line-height:1.6;transition:.3s;}
+
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px;padding:2px;}
+.gallery-item{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:4/3;background:var(--dark);}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .4s;filter:brightness(.92);}
+.gallery-item:hover img{transform:scale(1.08);filter:brightness(1);}
+
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;background:rgba(10,6,2,.95);z-index:300;display:none;align-items:center;justify-content:center;padding:2rem;}
+.lightbox.open{display:flex;animation:fade .25s ease;}
+.lightbox img{max-width:100%;max-height:90vh;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.6);}
+.lb-close{position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:var(--cream);font-size:2rem;cursor:pointer;}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);color:var(--cream);width:48px;height:48px;cursor:pointer;font-size:1.4rem;transition:.2s;}
+.lb-nav:hover{background:rgba(201,168,76,.4);}
+.lb-prev{left:1.5rem;}.lb-next{right:1.5rem;}
+
+/* MENU */
+.menu-list{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:3.5rem;}
+.menu-section h2{color:var(--cream);margin-bottom:1.5rem;}
+.menu-item{display:grid;grid-template-columns:1fr auto;gap:1rem;padding:1.1rem 0;border-top:1px solid rgba(201,168,76,.18);align-items:baseline;}
+.menu-item-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--gold-light);margin-bottom:.2rem;}
+.menu-item-desc{font-size:.82rem;color:rgba(249,244,236,.55);}
+.menu-item-price{color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.2rem;}
+
+/* CONTACT */
+.contact-info{background:var(--terracotta);padding:clamp(2.5rem,6vw,5rem);color:var(--cream);display:flex;flex-direction:column;justify-content:center;}
+.contact-info .section-title{color:var(--cream);}
+.contact-list li{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.3rem;font-size:.92rem;line-height:1.6;opacity:.9;}
+.contact-list .icon{font-size:1.1rem;flex-shrink:0;}
+.contact-form{display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem;}
+.contact-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+@media(max-width:600px){.contact-row{grid-template-columns:1fr;}}
+.contact-input{font-family:'Jost',sans-serif;font-size:.95rem;padding:.9rem 1rem;border:1px solid rgba(201,168,76,.35);background:white;color:var(--text);outline:none;width:100%;}
+.contact-input:focus{border-color:var(--gold);}
+
+/* FOOTER */
+.footer{background:var(--dark);padding:4rem clamp(1.5rem,4vw,5rem) 2rem;border-top:1px solid rgba(201,168,76,.15);color:var(--cream);}
+.footer-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2.5rem;margin-bottom:2.5rem;}
+.footer-col h4{font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.2em;color:var(--gold);margin-bottom:1.2rem;}
+.footer-col ul li{margin-bottom:.6rem;}
+.footer-col ul li a{font-size:.83rem;color:rgba(249,244,236,.5);text-decoration:none;transition:.2s;cursor:pointer;}
+.footer-col ul li a:hover{color:var(--gold);}
+.footer-bottom{border-top:1px solid rgba(201,168,76,.1);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.75rem;color:rgba(249,244,236,.3);}
+
+/* MOBILE NAV */
+@media(max-width:768px){
+  .nav-links{position:fixed;top:64px;left:0;right:0;background:rgba(26,18,8,.98);flex-direction:column;padding:2rem;gap:1.5rem;border-bottom:1px solid rgba(201,168,76,.25);transform:translateY(-120%);transition:transform .3s;}
+  .nav-links.open{transform:translateY(0);}
+  .burger{display:block;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-logo" onclick="showPage('home')">Hotel <span>Swaraj</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a data-page="home" onclick="showPage('home')">Home</a></li>
+    <li><a data-page="rooms" onclick="showPage('rooms')">Rooms</a></li>
+    <li><a data-page="amenities" onclick="showPage('amenities')">Amenities</a></li>
+    <li><a data-page="dining" onclick="showPage('dining')">Dining</a></li>
+    <li><a data-page="gallery" onclick="showPage('gallery')">Gallery</a></li>
+    <li><a data-page="contact" onclick="showPage('contact')">Contact</a></li>
+    <li><a class="nav-btn" onclick="showPage('contact')">Book Now</a></li>
+  </ul>
+  <button class="burger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+</nav>
+
+<!-- HOME -->
+<div class="page" id="page-home">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <span class="hero-tag">✦ Jaipur, Rajasthan ✦</span>
+      <h1>Where Royalty<br><em>Meets Comfort</em></h1>
+      <p>Experience the grandeur of Rajputana heritage blended seamlessly with modern luxury — a sanctuary in the heart of the Pink City.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" onclick="showPage('rooms')">Explore Rooms</a>
+        <a class="btn-ghost" onclick="showPage('dining')">Our Cuisine</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><div class="stat-num">48</div><div class="stat-label">Luxury Suites</div></div>
+    <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Guest Rating</div></div>
+    <div class="stat"><div class="stat-num">25+</div><div class="stat-label">Years of Legacy</div></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Fine Dining Venues</div></div>
+    <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Memories Made</div></div>
+  </section>
+
+  <section class="two-col">
+    <div class="two-col-img"><img src="https://images.unsplash.com/photo-1564078516393-cf04bd966897?w=1400&q=80" alt="Hotel Swaraj interior"></div>
+    <div class="two-col-text">
+      <span class="section-tag">Our Story</span>
+      <h2 class="section-title">A Palace of <em>Timeless Elegance</em></h2>
+      <p>Founded in the spirit of Swaraj — self-rule and dignity — Hotel Swaraj was born from the vision of celebrating India's most regal city through an experience that is authentically Rajasthani at its heart.</p>
+      <p>Every corridor is adorned with hand-painted frescoes, every room draped in hand-blocked fabrics from the bazaars of Sanganer.</p>
+      <div style="margin-top:1.5rem;"><a class="btn-dark" onclick="showPage('rooms')">View Our Rooms</a></div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--dark);">
+    <div class="center" style="margin-bottom:3rem;">
+      <span class="section-tag center">Accommodations</span>
+      <h2 class="section-title" style="color:var(--cream);">Suites Fit for <em>Royalty</em></h2>
+    </div>
+    <div class="grid-rooms">
+  <a class="room-card" onclick="showPage('rooms')">
+    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200&q=80" alt="Jaipur Classic">
+    <div class="room-overlay">
+      <span class="room-type">Deluxe</span>
+      <h3 class="room-name">Jaipur Classic</h3>
+      <p class="room-price">from <strong>₹4,500</strong> / night</p>
+    </div>
+  </a>
+  <a class="room-card" onclick="showPage('rooms')">
+    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1200&q=80" alt="Heritage Suite">
+    <div class="room-overlay">
+      <span class="room-type">Suite</span>
+      <h3 class="room-name">Heritage Suite</h3>
+      <p class="room-price">from <strong>₹8,200</strong> / night</p>
+    </div>
+  </a>
+  <a class="room-card" onclick="showPage('rooms')">
+    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1200&q=80" alt="Maharaja Suite">
+    <div class="room-overlay">
+      <span class="room-type">Signature</span>
+      <h3 class="room-name">Maharaja Suite</h3>
+      <p class="room-price">from <strong>₹18,000</strong> / night</p>
+    </div>
+  </a></div>
+    <div class="center" style="margin-top:3rem;"><a class="btn-primary" onclick="showPage('rooms')">View All Rooms</a></div>
+  </section>
+
+  <section class="section">
+    <div class="center" style="margin-bottom:3rem;">
+      <span class="section-tag center">Experiences</span>
+      <h2 class="section-title">All the <em>Pleasures of Royalty</em></h2>
+    </div>
+    <div class="amenities-grid">
+  <div class="amenity">
+    <span class="amenity-icon">🌊</span>
+    <h3 class="amenity-name">Rooftop Pool</h3>
+    <p class="amenity-desc">Swim under Jaipur's sun with panoramic views of the Pink City skyline.</p>
+  </div>
+  <div class="amenity">
+    <span class="amenity-icon">🧘</span>
+    <h3 class="amenity-name">Ayurvedic Spa</h3>
+    <p class="amenity-desc">Ancient healing rituals using locally sourced herbs and oils, personalised for you.</p>
+  </div>
+  <div class="amenity">
+    <span class="amenity-icon">🍽️</span>
+    <h3 class="amenity-name">Fine Dining</h3>
+    <p class="amenity-desc">Three signature restaurants serving Rajasthani, Mughlai, and Continental cuisine.</p>
+  </div>
+  <div class="amenity">
+    <span class="amenity-icon">🎭</span>
+    <h3 class="amenity-name">Cultural Evenings</h3>
+    <p class="amenity-desc">Nightly Kalbelia dance, folk music, and puppet shows under the stars.</p>
+  </div>
+  <div class="amenity">
+    <span class="amenity-icon">🐪</span>
+    <h3 class="amenity-name">Heritage Tours</h3>
+    <p class="amenity-desc">Curated sunrise camel rides and guided excursions to Amber Fort and Nahargarh.</p>
+  </div>
+  <div class="amenity">
+    <span class="amenity-icon">💼</span>
+    <h3 class="amenity-name">Business Centre</h3>
+    <p class="amenity-desc">State-of-the-art conference halls and a fully-equipped business lounge.</p>
+  </div>
+  <div class="amenity">
+    <span class="amenity-icon">🚗</span>
+    <h3 class="amenity-name">Concierge</h3>
+    <p class="amenity-desc">24-hour personal concierge with luxury car transfers and airport pickups.</p>
+  </div>
+  <div class="amenity">
+    <span class="amenity-icon">🛍️</span>
+    <h3 class="amenity-name">Artisan Bazaar</h3>
+    <p class="amenity-desc">In-house boutique featuring handcrafted Rajasthani jewellery, textiles, and miniature art.</p>
+  </div></div>
+    <div class="center" style="margin-top:3rem;"><a class="btn-dark" onclick="showPage('amenities')">All Amenities</a></div>
+  </section>
+</div>
+
+<!-- ROOMS -->
+<div class="page" id="page-rooms">
+  <section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1800&q=80');">
+    <div>
+      <span class="hero-tag">Accommodations</span>
+      <h1>Suites Fit for <em>Royalty</em></h1>
+      <p>Six distinct sanctuaries — from intimate classic rooms to grand maharaja suites, each crafted to celebrate Rajputana heritage.</p>
+    </div>
+  </section>
+  <section class="section" style="background:var(--cream);">
+  <div class="room-row ">
+    <div class="img-wrap" onclick="openLightbox('rooms',0)"><img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200&q=80" alt="Jaipur Classic"></div>
+    <div>
+      <span class="section-tag">Deluxe</span>
+      <h2 class="section-title">Jaipur Classic</h2>
+      <p style="color:var(--text-light);line-height:1.85;margin-bottom:1.2rem;">A serene retreat with hand-blocked Sanganeri prints, antique brass accents and a private balcony overlooking the courtyard gardens.</p>
+      <ul class="room-features"><li>King Bed</li><li>City View</li><li>Free Wi-Fi</li><li>Tea/Coffee Maker</li><li>32 sqm</li></ul>
+      <p class="price-line">from <strong>₹4,500</strong> / night</p>
+      <a class="btn-dark" onclick="showPage('contact')">Reserve Now</a>
+    </div>
+  </div>
+  <div class="room-row reverse">
+    <div class="img-wrap" onclick="openLightbox('rooms',1)"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1200&q=80" alt="Heritage Suite"></div>
+    <div>
+      <span class="section-tag">Suite</span>
+      <h2 class="section-title">Heritage Suite</h2>
+      <p style="color:var(--text-light);line-height:1.85;margin-bottom:1.2rem;">A grand chamber inspired by Rajputana havelis — frescoed ceilings, a separate sitting room and a deep marble bath.</p>
+      <ul class="room-features"><li>Separate Lounge</li><li>Marble Bath</li><li>Private Balcony</li><li>Butler Service</li><li>55 sqm</li></ul>
+      <p class="price-line">from <strong>₹8,200</strong> / night</p>
+      <a class="btn-dark" onclick="showPage('contact')">Reserve Now</a>
+    </div>
+  </div>
+  <div class="room-row ">
+    <div class="img-wrap" onclick="openLightbox('rooms',2)"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1200&q=80" alt="Maharaja Suite"></div>
+    <div>
+      <span class="section-tag">Signature</span>
+      <h2 class="section-title">Maharaja Suite</h2>
+      <p style="color:var(--text-light);line-height:1.85;margin-bottom:1.2rem;">Our flagship suite — a regal residence with hand-painted murals, a private terrace, plunge pool and dedicated concierge.</p>
+      <ul class="room-features"><li>Plunge Pool</li><li>Private Terrace</li><li>Dining Room</li><li>Personal Butler</li><li>120 sqm</li></ul>
+      <p class="price-line">from <strong>₹18,000</strong> / night</p>
+      <a class="btn-dark" onclick="showPage('contact')">Reserve Now</a>
+    </div>
+  </div>
+  <div class="room-row reverse">
+    <div class="img-wrap" onclick="openLightbox('rooms',3)"><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1200&q=80" alt="Garden Villa"></div>
+    <div>
+      <span class="section-tag">Villa</span>
+      <h2 class="section-title">Garden Villa</h2>
+      <p style="color:var(--text-light);line-height:1.85;margin-bottom:1.2rem;">A standalone villa nestled in our private gardens with a courtyard fountain and outdoor lounging area.</p>
+      <ul class="room-features"><li>Garden Access</li><li>Outdoor Lounge</li><li>King Bed</li><li>Walk-in Closet</li><li>85 sqm</li></ul>
+      <p class="price-line">from <strong>₹12,500</strong> / night</p>
+      <a class="btn-dark" onclick="showPage('contact')">Reserve Now</a>
+    </div>
+  </div>
+  <div class="room-row ">
+    <div class="img-wrap" onclick="openLightbox('rooms',4)"><img src="https://images.unsplash.com/photo-1545158535-c3f7168c28b6?w=1200&q=80" alt="Royal Tented Suite"></div>
+    <div>
+      <span class="section-tag">Experience</span>
+      <h2 class="section-title">Royal Tented Suite</h2>
+      <p style="color:var(--text-light);line-height:1.85;margin-bottom:1.2rem;">An opulent canvas suite on our terrace — inspired by the durbar tents of Mughal emperors, with rich brocade and silk.</p>
+      <ul class="room-features"><li>Rooftop Setting</li><li>Brocade Interiors</li><li>Outdoor Bath</li><li>Sunset Views</li><li>60 sqm</li></ul>
+      <p class="price-line">from <strong>₹14,000</strong> / night</p>
+      <a class="btn-dark" onclick="showPage('contact')">Reserve Now</a>
+    </div>
+  </div>
+  <div class="room-row reverse">
+    <div class="img-wrap" onclick="openLightbox('rooms',5)"><img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=1200&q=80" alt="Family Haveli Suite"></div>
+    <div>
+      <span class="section-tag">Family</span>
+      <h2 class="section-title">Family Haveli Suite</h2>
+      <p style="color:var(--text-light);line-height:1.85;margin-bottom:1.2rem;">Two interconnecting bedrooms with a shared sitting room, perfect for families wanting space and togetherness.</p>
+      <ul class="room-features"><li>2 Bedrooms</li><li>Shared Lounge</li><li>2 Bathrooms</li><li>Kid Amenities</li><li>90 sqm</li></ul>
+      <p class="price-line">from <strong>₹11,000</strong> / night</p>
+      <a class="btn-dark" onclick="showPage('contact')">Reserve Now</a>
+    </div>
+  </div></section>
+</div>
+
+<!-- AMENITIES -->
+<div class="page" id="page-amenities">
+  <section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1800&q=80');">
+    <div>
+      <span class="hero-tag">Experiences</span>
+      <h1>All the Pleasures<br><em>of Royalty</em></h1>
+      <p>From sunrise yoga on the rooftop to candlelit folk performances in the courtyard — every moment is a celebration.</p>
+    </div>
+  </section>
+  <section class="section"><div class="amenities-grid">
+  <div class="amenity">
+    <span class="amenity-icon">🌊</span>
+    <h3 class="amenity-name">Rooftop Pool</h3>
+    <p class="amenity-desc">Swim under Jaipur's sun with panoramic views of the Pink City skyline.</p>
+  </div>
+  <div class="amenity">
+    <span class="amenity-icon">🧘</span>
+    <h3 class="amenity-name">Ayurvedic Spa</h3>
+    <p class="amenity-desc">Ancient healing rituals using locally sourced herbs and oils, personalised for you.</p>
+  </div>
+  <div class="amenity">
+    <span class="amenity-icon">🍽️</span>
+    <h3 class="amenity-name">Fine Dining</h3>
+    <p class="amenity-desc">Three signature restaurants serving Rajasthani, Mughlai, and Continental cuisine.</p>
+  </div>
+  <div class="amenity">
+    <span class="amenity-icon">🎭</span>
+    <h3 class="amenity-name">Cultural Evenings</h3>
+    <p class="amenity-desc">Nightly Kalbelia dance, folk music, and puppet shows under the stars.</p>
+  </div>
+  <div class="amenity">
+    <span class="amenity-icon">🐪</span>
+    <h3 class="amenity-name">Heritage Tours</h3>
+    <p class="amenity-desc">Curated sunrise camel rides and guided excursions to Amber Fort and Nahargarh.</p>
+  </div>
+  <div class="amenity">
+    <span class="amenity-icon">💼</span>
+    <h3 class="amenity-name">Business Centre</h3>
+    <p class="amenity-desc">State-of-the-art conference halls and a fully-equipped business lounge.</p>
+  </div>
+  <div class="amenity">
+    <span class="amenity-icon">🚗</span>
+    <h3 class="amenity-name">Concierge</h3>
+    <p class="amenity-desc">24-hour personal concierge with luxury car transfers and airport pickups.</p>
+  </div>
+  <div class="amenity">
+    <span class="amenity-icon">🛍️</span>
+    <h3 class="amenity-name">Artisan Bazaar</h3>
+    <p class="amenity-desc">In-house boutique featuring handcrafted Rajasthani jewellery, textiles, and miniature art.</p>
+  </div>
+  <div class="amenity">
+    <span class="amenity-icon">🏊</span>
+    <h3 class="amenity-name">Fitness Studio</h3>
+    <p class="amenity-desc">Modern gym with personal trainers, yoga studio and Pilates classes daily.</p>
+  </div>
+  <div class="amenity">
+    <span class="amenity-icon">💍</span>
+    <h3 class="amenity-name">Weddings & Events</h3>
+    <p class="amenity-desc">Lavish wedding venues with royal pavilions and bespoke planning.</p>
+  </div>
+  <div class="amenity">
+    <span class="amenity-icon">🚸</span>
+    <h3 class="amenity-name">Kids' Club</h3>
+    <p class="amenity-desc">Supervised activities, traditional storytelling and craft workshops for children.</p>
+  </div>
+  <div class="amenity">
+    <span class="amenity-icon">🛏️</span>
+    <h3 class="amenity-name">Turndown Service</h3>
+    <p class="amenity-desc">Personalised evening turndowns with rose petals and Ayurvedic teas.</p>
+  </div></div></section>
+  <section class="section center" style="background:var(--dark);color:var(--cream);">
+    <h2 class="section-title max-700" style="color:var(--cream);margin:0 auto 1rem;">Ready to <em>begin your stay?</em></h2>
+    <p style="opacity:.7;margin-bottom:2rem;">Speak with our concierge to curate a bespoke experience.</p>
+    <a class="btn-primary" onclick="showPage('contact')">Book Now</a>
+  </section>
+</div>
+
+<!-- DINING -->
+<div class="page" id="page-dining">
+  <section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=80');">
+    <div>
+      <span class="hero-tag">Cuisine</span>
+      <h1>A Royal <em>Banquet of Flavours</em></h1>
+      <p>From the smoky kitchens of Mewar to the candlelit courtyards of Jaipur — every dish tells a centuries-old story.</p>
+    </div>
+  </section>
+  <section class="two-col">
+    <div class="two-col-img"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&q=80" alt="Royal Rajasthani thali"></div>
+    <div class="two-col-text dark">
+      <span class="section-tag">Signature Restaurant</span>
+      <h2 class="section-title">Sheesh <em>Mahal</em></h2>
+      <p>Our flagship dining hall, set beneath a mirrored ceiling that shimmers like a thousand stars. Chef Inder's tasting menu walks guests through royal recipes preserved across seven generations.</p>
+      <p>Open for dinner • Smart formal • Reservations recommended</p>
+      <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+        <a class="btn-primary" onclick="showPage('menu')">View Full Menu</a>
+        <a class="btn-ghost" onclick="showPage('contact')">Reserve a Table</a>
+      </div>
+    </div>
+  </section>
+  <section class="section" style="background:var(--cream);">
+    <div class="center" style="margin-bottom:3rem;">
+      <span class="section-tag center">Gallery</span>
+      <h2 class="section-title">From Our <em>Kitchens</em></h2>
+      <p class="max-700" style="color:var(--text-light);">Click any image to view in full screen.</p>
+    </div>
+    <div class="gallery">
+  <div class="gallery-item" onclick="openLightbox('dining',0)"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&q=80" alt="Dining 1"></div>
+  <div class="gallery-item" onclick="openLightbox('dining',1)"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1400&q=80" alt="Dining 2"></div>
+  <div class="gallery-item" onclick="openLightbox('dining',2)"><img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=1400&q=80" alt="Dining 3"></div>
+  <div class="gallery-item" onclick="openLightbox('dining',3)"><img src="https://images.unsplash.com/photo-1567337710282-00832b415979?w=1400&q=80" alt="Dining 4"></div>
+  <div class="gallery-item" onclick="openLightbox('dining',4)"><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=1400&q=80" alt="Dining 5"></div>
+  <div class="gallery-item" onclick="openLightbox('dining',5)"><img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=1400&q=80" alt="Dining 6"></div></div>
+  </section>
+  <section class="section center" style="background:var(--dark);color:var(--cream);">
+    <h2 class="section-title max-700" style="color:var(--cream);margin:0 auto 1rem;">Discover the <em>full menu</em></h2>
+    <p style="opacity:.7;margin-bottom:2rem;">Royal Rajasthani, Mughlai classics, sweets & cooling beverages.</p>
+    <a class="btn-primary" onclick="showPage('menu')">Open Menu</a>
+  </section>
+</div>
+
+<!-- MENU -->
+<div class="page" id="page-menu">
+  <section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1800&q=80');">
+    <div>
+      <span class="hero-tag">Sheesh Mahal</span>
+      <h1>The <em>Full Menu</em></h1>
+      <p>A curated journey through royal recipes — from the deserts of Marwar to the courts of Awadh.</p>
+    </div>
+  </section>
+  <section class="section" style="background:var(--dark);color:var(--cream);">
+    <div class="menu-list">
+  <div class="menu-section">
+    <span class="section-tag">Course</span>
+    <h2 class="section-title"><em>Royal Rajasthani</em></h2>
+    <div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Laal Maas</div><div class="menu-item-desc">Slow-cooked mutton in fiery Mathania red chillies</div></div>
+        <div class="menu-item-price">₹950</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Dal Baati Churma</div><div class="menu-item-desc">Wood-baked wheat dumplings, lentils and sweet crumble</div></div>
+        <div class="menu-item-price">₹650</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Gatte Ki Sabzi</div><div class="menu-item-desc">Gram-flour dumplings in spiced yoghurt curry</div></div>
+        <div class="menu-item-price">₹520</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Ker Sangri</div><div class="menu-item-desc">Desert berries and beans tempered with whole spices</div></div>
+        <div class="menu-item-price">₹580</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Safed Maas</div><div class="menu-item-desc">Cashew & yoghurt mutton, a royal Mewar specialty</div></div>
+        <div class="menu-item-price">₹980</div>
+      </div></div>
+  </div>
+  <div class="menu-section">
+    <span class="section-tag">Course</span>
+    <h2 class="section-title"><em>Mughlai Classics</em></h2>
+    <div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Murgh Makhani</div><div class="menu-item-desc">Tandoor-charred chicken in tomato-fenugreek butter</div></div>
+        <div class="menu-item-price">₹780</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Galouti Kebab</div><div class="menu-item-desc">Melt-in-mouth minced lamb with 56 spices</div></div>
+        <div class="menu-item-price">₹890</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Awadhi Biryani</div><div class="menu-item-desc">Layered basmati with saffron and slow-cooked meat</div></div>
+        <div class="menu-item-price">₹720</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Paneer Pasanda</div><div class="menu-item-desc">Stuffed cottage cheese in cashew gravy</div></div>
+        <div class="menu-item-price">₹620</div>
+      </div></div>
+  </div>
+  <div class="menu-section">
+    <span class="section-tag">Course</span>
+    <h2 class="section-title"><em>Sweets & Desserts</em></h2>
+    <div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Ghewar</div><div class="menu-item-desc">Honeycomb disc soaked in saffron syrup</div></div>
+        <div class="menu-item-price">₹320</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Mawa Kachori</div><div class="menu-item-desc">Sweet stuffed pastry, a Jaipur signature</div></div>
+        <div class="menu-item-price">₹280</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Rabri Malpua</div><div class="menu-item-desc">Pancakes drenched in cardamom-thickened milk</div></div>
+        <div class="menu-item-price">₹360</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Kulfi Falooda</div><div class="menu-item-desc">Saffron kulfi with rose vermicelli & basil seed</div></div>
+        <div class="menu-item-price">₹290</div>
+      </div></div>
+  </div>
+  <div class="menu-section">
+    <span class="section-tag">Course</span>
+    <h2 class="section-title"><em>Beverages</em></h2>
+    <div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Masala Chai</div><div class="menu-item-desc">Hand-pulled with cardamom & ginger</div></div>
+        <div class="menu-item-price">₹180</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Thandai</div><div class="menu-item-desc">Cooling milk infusion with nuts and saffron</div></div>
+        <div class="menu-item-price">₹240</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Rose Lassi</div><div class="menu-item-desc">Whipped yoghurt with Pushkar rose syrup</div></div>
+        <div class="menu-item-price">₹220</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Aam Panna</div><div class="menu-item-desc">Tangy raw mango cooler with mint</div></div>
+        <div class="menu-item-price">₹190</div>
+      </div></div>
+  </div>
+      <div class="center" style="margin-top:1rem;"><a class="btn-primary" onclick="showPage('contact')">Reserve a Table</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- GALLERY -->
+<div class="page" id="page-gallery">
+  <section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1564078516393-cf04bd966897?w=1800&q=80');">
+    <div>
+      <span class="hero-tag">Visual Journey</span>
+      <h1>A Glimpse Inside <em>Hotel Swaraj</em></h1>
+      <p>Click any photograph to view in full screen. Use ← → to navigate.</p>
+    </div>
+  </section>
+  <section style="padding:2px;background:var(--cream);"><div class="gallery">
+  <div class="gallery-item" onclick="openLightbox('gallery',0)"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1400&q=80" alt="Gallery 1"></div>
+  <div class="gallery-item" onclick="openLightbox('gallery',1)"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1400&q=80" alt="Gallery 2"></div>
+  <div class="gallery-item" onclick="openLightbox('gallery',2)"><img src="https://images.unsplash.com/photo-1564078516393-cf04bd966897?w=1400&q=80" alt="Gallery 3"></div>
+  <div class="gallery-item" onclick="openLightbox('gallery',3)"><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1400&q=80" alt="Gallery 4"></div>
+  <div class="gallery-item" onclick="openLightbox('gallery',4)"><img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=1400&q=80" alt="Gallery 5"></div>
+  <div class="gallery-item" onclick="openLightbox('gallery',5)"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1400&q=80" alt="Gallery 6"></div>
+  <div class="gallery-item" onclick="openLightbox('gallery',6)"><img src="https://images.unsplash.com/photo-1545158535-c3f7168c28b6?w=1400&q=80" alt="Gallery 7"></div>
+  <div class="gallery-item" onclick="openLightbox('gallery',7)"><img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1400&q=80" alt="Gallery 8"></div>
+  <div class="gallery-item" onclick="openLightbox('gallery',8)"><img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1400&q=80" alt="Gallery 9"></div>
+  <div class="gallery-item" onclick="openLightbox('gallery',9)"><img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=1400&q=80" alt="Gallery 10"></div>
+  <div class="gallery-item" onclick="openLightbox('gallery',10)"><img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=1400&q=80" alt="Gallery 11"></div>
+  <div class="gallery-item" onclick="openLightbox('gallery',11)"><img src="https://images.unsplash.com/photo-1455587734955-081b22074882?w=1400&q=80" alt="Gallery 12"></div>
+  <div class="gallery-item" onclick="openLightbox('gallery',12)"><img src="https://images.unsplash.com/photo-1559599189-fe84dea4eb79?w=1400&q=80" alt="Gallery 13"></div>
+  <div class="gallery-item" onclick="openLightbox('gallery',13)"><img src="https://images.unsplash.com/photo-1549294413-26f195200c16?w=1400&q=80" alt="Gallery 14"></div>
+  <div class="gallery-item" onclick="openLightbox('gallery',14)"><img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1400&q=80" alt="Gallery 15"></div>
+  <div class="gallery-item" onclick="openLightbox('gallery',15)"><img src="https://images.unsplash.com/photo-1596178065887-1198b6148b2b?w=1400&q=80" alt="Gallery 16"></div></div></section>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+  <section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1800&q=80');">
+    <div>
+      <span class="hero-tag">Reservations</span>
+      <h1>Begin Your <em>Royal Journey</em></h1>
+      <p>Our concierge team is available 24 hours to curate your stay.</p>
+    </div>
+  </section>
+  <section class="two-col">
+    <div class="contact-info">
+      <span class="section-tag">Get in Touch</span>
+      <h2 class="section-title">We'd Love to <em>Welcome You</em></h2>
+      <ul class="contact-list" style="margin-top:1.5rem;">
+        <li><span class="icon">📍</span> Hotel Swaraj, Civil Lines,<br>Jaipur — 302006, Rajasthan, India</li>
+        <li><span class="icon">📞</span> <a href="tel:+911414001200" style="text-decoration:none;">+91 141 400 1200</a></li>
+        <li><span class="icon">✉️</span> <a href="mailto:reservations@hotelswaraj.com" style="text-decoration:none;">reservations@hotelswaraj.com</a></li>
+        <li><span class="icon">🕐</span> Concierge available 24 hours</li>
+      </ul>
+    </div>
+    <div class="two-col-text" style="background:var(--cream);">
+      <span class="section-tag">Enquiry</span>
+      <h2 class="section-title">Reserve Your <em>Stay</em></h2>
+      <form class="contact-form" id="resForm" onsubmit="event.preventDefault();this.style.display='none';document.getElementById('resOk').style.display='block';">
+        <div class="contact-row">
+          <input required class="contact-input" placeholder="Full Name">
+          <input required type="email" class="contact-input" placeholder="Email">
+        </div>
+        <div class="contact-row">
+          <input required type="date" class="contact-input">
+          <input required type="date" class="contact-input">
+        </div>
+        <select required class="contact-input" defaultValue="">
+          <option value="" disabled selected>Select Room Type</option>
+          <option value="jaipur-classic">Jaipur Classic — ₹4,500</option><option value="heritage-suite">Heritage Suite — ₹8,200</option><option value="maharaja-suite">Maharaja Suite — ₹18,000</option><option value="garden-villa">Garden Villa — ₹12,500</option><option value="royal-tent">Royal Tented Suite — ₹14,000</option><option value="family-haveli">Family Haveli Suite — ₹11,000</option>
+        </select>
+        <textarea class="contact-input" rows="4" placeholder="Special requests…"></textarea>
+        <button type="submit" class="btn-dark" style="align-self:flex-start;">Confirm Reservation</button>
+      </form>
+      <div id="resOk" style="display:none;padding:2rem 0;color:var(--terracotta);font-family:'Cormorant Garamond',serif;font-size:1.4rem;">
+        Thank you — our concierge will be in touch within 24 hours.
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <a class="nav-logo" onclick="showPage('home')" style="display:block;margin-bottom:1rem;">Hotel <span>Swaraj</span></a>
+      <p style="font-size:.85rem;color:rgba(249,244,236,.4);line-height:1.7;max-width:260px;">A celebration of Rajasthani heritage and contemporary luxury in the heart of the Pink City.</p>
+    </div>
+    <div class="footer-col"><h4>Explore</h4><ul>
+      <li><a onclick="showPage('rooms')">Rooms & Suites</a></li>
+      <li><a onclick="showPage('amenities')">Amenities</a></li>
+      <li><a onclick="showPage('dining')">Dining</a></li>
+      <li><a onclick="showPage('gallery')">Gallery</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Services</h4><ul>
+      <li><a>Weddings & Events</a></li><li><a>Corporate Stays</a></li>
+      <li><a>Heritage Tours</a></li><li><a>Spa & Wellness</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul>
+      <li><a href="tel:+911414001200">+91 141 400 1200</a></li>
+      <li><a href="mailto:reservations@hotelswaraj.com">reservations@hotelswaraj.com</a></li>
+      <li><a onclick="showPage('contact')">Find Us</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Hotel Swaraj, Jaipur. All rights reserved.</p>
+    <p>Made with ♥ in Rajasthan</p>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <button class="lb-nav lb-prev" onclick="event.stopPropagation();lbNav(-1)">‹</button>
+  <img id="lbImg" src="" alt="" onclick="event.stopPropagation()">
+  <button class="lb-nav lb-next" onclick="event.stopPropagation();lbNav(1)">›</button>
+</div>
+
+<script>
+const ROOM_IMGS = ["https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200&q=80","https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1200&q=80","https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1200&q=80","https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1200&q=80","https://images.unsplash.com/photo-1545158535-c3f7168c28b6?w=1200&q=80","https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=1200&q=80"];
+const GALLERY_IMGS = ["https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1400&q=80","https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1400&q=80","https://images.unsplash.com/photo-1564078516393-cf04bd966897?w=1400&q=80","https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1400&q=80","https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=1400&q=80","https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1400&q=80","https://images.unsplash.com/photo-1545158535-c3f7168c28b6?w=1400&q=80","https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1400&q=80","https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1400&q=80","https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=1400&q=80","https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=1400&q=80","https://images.unsplash.com/photo-1455587734955-081b22074882?w=1400&q=80","https://images.unsplash.com/photo-1559599189-fe84dea4eb79?w=1400&q=80","https://images.unsplash.com/photo-1549294413-26f195200c16?w=1400&q=80","https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1400&q=80","https://images.unsplash.com/photo-1596178065887-1198b6148b2b?w=1400&q=80"];
+const DINING_IMGS = ["https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&q=80","https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1400&q=80","https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=1400&q=80","https://images.unsplash.com/photo-1567337710282-00832b415979?w=1400&q=80","https://images.unsplash.com/photo-1601050690597-df0568f70950?w=1400&q=80","https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=1400&q=80"];
+const SETS = {rooms:ROOM_IMGS,gallery:GALLERY_IMGS,dining:DINING_IMGS};
+let lbSet=[], lbIdx=0;
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('page-'+name);
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.nav-links a[data-page]').forEach(a=>{
+    a.classList.toggle('active',a.dataset.page===name);
+  });
+  document.getElementById('navLinks').classList.remove('open');
+  window.scrollTo({top:0,behavior:'instant'});
+  history.replaceState(null,'','#'+name);
+}
+function openLightbox(set,i){
+  lbSet=SETS[set];lbIdx=i;
+  document.getElementById('lbImg').src=lbSet[i];
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow='';
+}
+function lbNav(d){
+  lbIdx=(lbIdx+d+lbSet.length)%lbSet.length;
+  document.getElementById('lbImg').src=lbSet[lbIdx];
+}
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('lightbox').classList.contains('open'))return;
+  if(e.key==='Escape')closeLightbox();
+  if(e.key==='ArrowLeft')lbNav(-1);
+  if(e.key==='ArrowRight')lbNav(1);
+});
+// Initial route
+const initial=(location.hash||'#home').slice(1);
+showPage(['home','rooms','amenities','dining','menu','gallery','contact'].includes(initial)?initial:'home');
+</script>
+</body>
+</html>
